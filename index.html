@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SalchiProyect Master 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* ================== CONFIGURACIÓN GENERAL ================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#fff8dc,#ffe066);
+color:#333;
+overflow-x:hidden;
+transition:0.4s;
+}
+
+/* ================== LOADER ================== */
+
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#d00000;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+z-index:9999;
+}
+
+.loader-circle{
+width:80px;
+height:80px;
+border:8px solid white;
+border-top:8px solid yellow;
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin-bottom:20px;
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg);}
+}
+
+/* ================== NAVBAR ================== */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:#d00000;
+padding:15px;
+z-index:1000;
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+list-style:none;
+flex-wrap:wrap;
+}
+
+nav ul li{
+margin:0 15px;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+nav ul li a:hover{
+color:yellow;
+}
+
+/* ================== HERO ================== */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:60px;
+color:#d00000;
+}
+
+.hero p{
+max-width:800px;
+margin:20px 0;
+font-size:18px;
+}
+
+.hero span{
+font-size:40px;
+}
+
+/* ================== SECCIONES ================== */
+
+section{
+padding:120px 20px;
+max-width:1100px;
+margin:auto;
+}
+
+section h2{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+color:#d00000;
+}
+
+/* ================== TARJETAS ================== */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ================== GALERÍA ================== */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* ================== MODAL ================== */
+
+#modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+#modal img{
+max-width:90%;
+max-height:90%;
+border-radius:15px;
+}
+
+/* ================== FORM ================== */
+
+form{
+display:flex;
+flex-direction:column;
+gap:15px;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+input,textarea{
+padding:10px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+button{
+padding:12px;
+border:none;
+background:#2b9348;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+/* ================== FOOTER ================== */
+
+footer{
+background:#333;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+/* ================== MODO OSCURO ================== */
+
+.dark{
+background:#111;
+color:white;
+}
+
+.dark section{
+background:#222;
+}
+
+.dark .card{
+background:#333;
+color:white;
+}
+
+/* ================== BOTONES FIJOS ================== */
+
+.music-btn, .dark-btn{
+position:fixed;
+bottom:20px;
+padding:15px;
+border-radius:50%;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.music-btn{
+left:20px;
+background:#2b9348;
+}
+
+.dark-btn{
+right:20px;
+background:#333;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+<div class="loader-circle"></div>
+<h2>Cargando SalchiProyect...</h2>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+<ul>
+<li><a href="#home">Inicio</a></li>
+<li><a href="#historia">Historia</a></li>
+<li><a href="#mision">Misión</a></li>
+<li><a href="#investigacion">Investigación</a></li>
+<li><a href="#finanzas">Finanzas</a></li>
+<li><a href="#galeria">Galería</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<h1>🍟 SALCHIPROYECT MASTER 🍟</h1>
+<p>Proyecto empresarial desarrollado con investigación real, análisis financiero y planificación estratégica.</p>
+<span>🌭🍟🔥</span>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia">
+<h2>Historia del Emprendimiento</h2>
+<p>SalchiProyect nace como una iniciativa académica con el objetivo de aplicar conocimientos de emprendimiento en un entorno real.</p>
+<p>Se identificó una alta demanda de comida rápida económica dentro del entorno estudiantil.</p>
+<img src="producto1.jpg" width="100%" style="border-radius:20px;margin-top:20px;">
+</section>
+
+<!-- MISION -->
+<section id="mision">
+<h2>Misión, Visión y Valores</h2>
+<div class="cards">
+<div class="card"><h3>Misión</h3><p>Ofrecer producto de calidad a precio accesible.</p></div>
+<div class="card"><h3>Visión</h3><p>Expandirnos localmente y posicionar la marca.</p></div>
+<div class="card"><h3>Valores</h3><p>Responsabilidad, calidad y compromiso.</p></div>
+</div>
+</section>
+
+<!-- INVESTIGACIÓN -->
+<section id="investigacion">
+<h2>Investigación de Mercado</h2>
+<ul>
+<li>90% aceptación del producto</li>
+<li>75% prefiere tamaño mediano</li>
+<li>Precio aceptado: $2.00</li>
+</ul>
+</section>
+
+<!-- FINANZAS -->
+<section id="finanzas">
+<h2>Análisis Financiero</h2>
+<p>Costo unitario: $1.00</p>
+<p>Precio venta: $2.00</p>
+<p>Ganancia por 60 unidades: $60</p>
+<canvas id="chart"></canvas>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+<h2>Galería</h2>
+<div class="gallery">
+<img src="venta1.jpg">
+<img src="venta2.jpg">
+<img src="cliente1.jpg">
+<img src="grupo1.jpg">
+</div>
+</section>
+
+<div id="modal"><img id="modal-img"></div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+<h2>Contáctanos</h2>
+<form id="form">
+<input type="text" id="nombre" placeholder="Nombre">
+<input type="email" id="correo" placeholder="Correo">
+<textarea id="mensaje" placeholder="Mensaje"></textarea>
+<button type="submit">Enviar</button>
+<p id="msg"></p>
+</form>
+</section>
+
+<footer>
+SalchiProyect Master 2026 - Proyecto Empresarial
+</footer>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+<button class="dark-btn" onclick="toggleDark()">🌙</button>
+
+<audio id="music" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* LOADER */
+window.onload=()=>{setTimeout(()=>{loader.style.display="none"},1500)}
+
+/* MÚSICA */
+const music=document.getElementById("music");
+function toggleMusic(){
+music.paused?music.play():music.pause();
+}
+
+/* MODO OSCURO */
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+/* GALERÍA MODAL */
+const imgs=document.querySelectorAll(".gallery img");
+const modal=document.getElementById("modal");
+const modalImg=document.getElementById("modal-img");
+
+imgs.forEach(img=>{
+img.onclick=()=>{
+modal.style.display="flex";
+modalImg.src=img.src;
+}
+});
+
+modal.onclick=()=>modal.style.display="none";
+
+/* FORM VALIDACIÓN */
+document.getElementById("form").addEventListener("submit",function(e){
+e.preventDefault();
+if(nombre.value==""||correo.value==""||mensaje.value==""){
+msg.style.color="red";
+msg.innerText="Completa todos los campos";
+}else{
+msg.style.color="green";
+msg.innerText="Mensaje enviado ✔";
+this.reset();
+}
+});
+
+/* GRÁFICO */
+new Chart(document.getElementById("chart"),{
+type:"doughnut",
+data:{
+labels:["Aceptación","Preferencia","Frecuencia"],
+datasets:[{
+data:[90,75,60],
+backgroundColor:["#d00000","#2b9348","#1d3557"]
+}]
+}
+});
+/* ========================= */
+/* EFECTO MAQUINA DE ESCRIBIR */
+/* ========================= */
+
+const heroTitle = document.querySelector(".hero h1");
+const originalText = heroTitle.innerText;
+heroTitle.innerText = "";
+
+let index = 0;
+function typeWriter(){
+    if(index < originalText.length){
+        heroTitle.innerText += originalText.charAt(index);
+        index++;
+        setTimeout(typeWriter, 80);
+    }
+}
+typeWriter();
+
+
+/* ========================= */
+/* ANIMACIONES AL HACER SCROLL */
+/* ========================= */
+
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+},{
+    threshold:0.2
+});
+
+sections.forEach(section=>{
+    section.style.opacity = "0";
+    section.style.transform = "translateY(50px)";
+    section.style.transition = "all 1s ease";
+    observer.observe(section);
+});
+
+
+/* ========================= */
+/* CONTADOR DE GANANCIAS */
+/* ========================= */
+
+let ganancias = 0;
+let meta = 60;
+let contadorInterval = setInterval(()=>{
+    if(ganancias < meta){
+        ganancias++;
+        document.querySelector("#finanzas p:nth-child(4)").innerText = 
+        "Ganancia por 60 unidades: $" + ganancias;
+    }else{
+        clearInterval(contadorInterval);
+    }
+},40);
+
+
+/* ========================= */
+/* BOTÓN VOLVER ARRIBA */
+/* ========================= */
+
+const btnTop = document.createElement("button");
+btnTop.innerText = "⬆";
+btnTop.style.position="fixed";
+btnTop.style.right="20px";
+btnTop.style.bottom="80px";
+btnTop.style.padding="15px";
+btnTop.style.borderRadius="50%";
+btnTop.style.border="none";
+btnTop.style.background="#d00000";
+btnTop.style.color="white";
+btnTop.style.cursor="pointer";
+btnTop.style.display="none";
+document.body.appendChild(btnTop);
+
+window.addEventListener("scroll",()=>{
+    if(window.scrollY > 400){
+        btnTop.style.display="block";
+    }else{
+        btnTop.style.display="none";
+    }
+});
+
+btnTop.onclick=()=>{
+    window.scrollTo({top:0,behavior:"smooth"});
+};
+
+
+/* ========================= */
+/* FONDO ANIMADO PARTÍCULAS */
+/* ========================= */
+
+const canvas = document.createElement("canvas");
+canvas.style.position="fixed";
+canvas.style.top="0";
+canvas.style.left="0";
+canvas.style.zIndex="-1";
+document.body.appendChild(canvas);
+
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray = [];
+
+class Particle{
+    constructor(){
+        this.x = Math.random()*canvas.width;
+        this.y = Math.random()*canvas.height;
+        this.size = Math.random()*4+1;
+        this.speedX = Math.random()*1-0.5;
+        this.speedY = Math.random()*1-0.5;
+    }
+    update(){
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if(this.x > canvas.width || this.x < 0){
+            this.speedX *= -1;
+        }
+        if(this.y > canvas.height || this.y < 0){
+            this.speedY *= -1;
+        }
+    }
+    draw(){
+        ctx.fillStyle="rgba(255,215,0,0.7)";
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+        ctx.fill();
+    }
+}
+
+function initParticles(){
+    for(let i=0;i<80;i++){
+        particlesArray.push(new Particle());
+    }
+}
+initParticles();
+
+function animateParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particlesArray.forEach(p=>{
+        p.update();
+        p.draw();
+    });
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+
+/* ========================= */
+/* IMÁGENES FLOTANTES */
+/* ========================= */
+
+const galleryImages = document.querySelectorAll(".gallery img");
+
+galleryImages.forEach(img=>{
+    img.style.transition="transform 3s ease-in-out";
+    setInterval(()=>{
+        img.style.transform="translateY(-10px)";
+        setTimeout(()=>{
+            img.style.transform="translateY(0px)";
+        },1500);
+    },3000);
+});
+
+
+/* ========================= */
+/* EFECTO NAVBAR AL SCROLL */
+/* ========================= */
+
+window.addEventListener("scroll",()=>{
+    const nav = document.querySelector("nav");
+    if(window.scrollY > 50){
+        nav.style.background="#a00000";
+        nav.style.boxShadow="0 5px 15px rgba(0,0,0,0.3)";
+    }else{
+        nav.style.background="#d00000";
+        nav.style.boxShadow="none";
+    }
+});
+/* ========================= */
+/* CARRITO DE COMPRAS SIMULADO */
+/* ========================= */
+
+let carrito = 0;
+
+const cartBtn = document.createElement("button");
+cartBtn.innerText = "🛒 0";
+cartBtn.style.position="fixed";
+cartBtn.style.top="20px";
+cartBtn.style.right="20px";
+cartBtn.style.padding="10px 20px";
+cartBtn.style.background="#2b9348";
+cartBtn.style.color="white";
+cartBtn.style.border="none";
+cartBtn.style.borderRadius="30px";
+cartBtn.style.cursor="pointer";
+cartBtn.style.zIndex="2000";
+document.body.appendChild(cartBtn);
+
+function agregarAlCarrito(){
+    carrito++;
+    cartBtn.innerText = "🛒 " + carrito;
+    mostrarNotificacion("Producto agregado al carrito 🍟");
+}
+
+document.querySelectorAll(".card").forEach(card=>{
+    const btn = document.createElement("button");
+    btn.innerText="Agregar";
+    btn.style.marginTop="10px";
+    btn.onclick=agregarAlCarrito;
+    card.appendChild(btn);
+});
+
+
+/* ========================= */
+/* NOTIFICACIONES ANIMADAS */
+/* ========================= */
+
+function mostrarNotificacion(texto){
+    const notif = document.createElement("div");
+    notif.innerText = texto;
+    notif.style.position="fixed";
+    notif.style.bottom="120px";
+    notif.style.right="20px";
+    notif.style.background="#d00000";
+    notif.style.color="white";
+    notif.style.padding="15px 25px";
+    notif.style.borderRadius="10px";
+    notif.style.boxShadow="0 5px 15px rgba(0,0,0,0.3)";
+    notif.style.animation="fadeIn 0.5s";
+    document.body.appendChild(notif);
+
+    setTimeout(()=>{
+        notif.remove();
+    },3000);
+}
+
+
+/* ========================= */
+/* CONTADOR DE VENTAS EN VIVO */
+/* ========================= */
+
+let ventas = 0;
+setInterval(()=>{
+    ventas += Math.floor(Math.random()*3);
+    const ventasElement = document.createElement("div");
+    ventasElement.innerText = "Ventas hoy: " + ventas;
+    ventasElement.style.position="fixed";
+    ventasElement.style.left="20px";
+    ventasElement.style.top="20px";
+    ventasElement.style.background="#ffba08";
+    ventasElement.style.padding="10px 20px";
+    ventasElement.style.borderRadius="20px";
+    ventasElement.style.fontWeight="bold";
+    ventasElement.style.zIndex="2000";
+    document.body.appendChild(ventasElement);
+},5000);
+
+
+/* ========================= */
+/* BARRA DE META DIARIA */
+/* ========================= */
+
+const metaContainer = document.createElement("div");
+metaContainer.style.position="fixed";
+metaContainer.style.bottom="0";
+metaContainer.style.left="0";
+metaContainer.style.width="100%";
+metaContainer.style.height="10px";
+metaContainer.style.background="#ccc";
+
+const progressBar = document.createElement("div");
+progressBar.style.height="100%";
+progressBar.style.width="0%";
+progressBar.style.background="#2b9348";
+
+metaContainer.appendChild(progressBar);
+document.body.appendChild(metaContainer);
+
+let progreso = 0;
+setInterval(()=>{
+    if(progreso < 100){
+        progreso += 5;
+        progressBar.style.width = progreso + "%";
+    }
+},2000);
+
+
+/* ========================= */
+/* EFECTO BRILLO BOTONES */
+/* ========================= */
+
+document.querySelectorAll("button").forEach(btn=>{
+    btn.onmouseover=()=>{
+        btn.style.boxShadow="0 0 15px yellow";
+    };
+    btn.onmouseout=()=>{
+        btn.style.boxShadow="none";
+    };
+});
+
+
+/* ========================= */
+/* SISTEMA DE RESEÑAS */
+/* ========================= */
+
+const reseñas = [
+"Excelente sabor ⭐⭐⭐⭐⭐",
+"Muy buena atención ⭐⭐⭐⭐",
+"Precio accesible ⭐⭐⭐⭐⭐",
+"Volvería a comprar ⭐⭐⭐⭐"
+];
+
+const reseñaBox = document.createElement("div");
+reseñaBox.style.textAlign="center";
+reseñaBox.style.marginTop="30px";
+document.getElementById("home").appendChild(reseñaBox);
+
+let reseñaIndex=0;
+setInterval(()=>{
+    reseñaBox.innerText = reseñas[reseñaIndex];
+    reseñaIndex = (reseñaIndex+1)%reseñas.length;
+},3000);
+
+
+/* ========================= */
+/* RELOJ DIGITAL EN VIVO */
+/* ========================= */
+
+const reloj = document.createElement("div");
+reloj.style.position="fixed";
+reloj.style.bottom="20px";
+reloj.style.left="20px";
+reloj.style.background="#1d3557";
+reloj.style.color="white";
+reloj.style.padding="10px 20px";
+reloj.style.borderRadius="20px";
+document.body.appendChild(reloj);
+
+setInterval(()=>{
+    const now = new Date();
+    reloj.innerText = now.toLocaleTimeString();
+},1000);
+
+
+/* ========================= */
+/* CONFETI AL ENVIAR FORM */
+/* ========================= */
+
+document.getElementById("form").addEventListener("submit",()=>{
+    for(let i=0;i<50;i++){
+        const confeti = document.createElement("div");
+        confeti.style.position="fixed";
+        confeti.style.width="10px";
+        confeti.style.height="10px";
+        confeti.style.background="hsl("+Math.random()*360+",100%,50%)";
+        confeti.style.left=Math.random()*window.innerWidth+"px";
+        confeti.style.top="-10px";
+        confeti.style.zIndex="3000";
+        document.body.appendChild(confeti);
+
+        let caída = 0;
+        const anim = setInterval(()=>{
+            caída +=5;
+            confeti.style.top = caída + "px";
+            if(caída > window.innerHeight){
+                clearInterval(anim);
+                confeti.remove();
+            }
+        },20);
+    }
+});
+/* ================================= */
+/* MEJORAR SECCIÓN MISIÓN PROFESIONAL */
+/* ================================= */
+
+const misionSection = document.getElementById("mision");
+
+misionSection.style.background="linear-gradient(135deg,#fff,#ffe5b4)";
+misionSection.style.borderRadius="30px";
+misionSection.style.boxShadow="0 20px 40px rgba(0,0,0,0.15)";
+misionSection.style.padding="80px 30px";
+
+document.querySelectorAll("#mision .card").forEach(card=>{
+    card.style.transition="all 0.5s ease";
+    card.onmouseover=()=>{
+        card.style.transform="scale(1.08)";
+        card.style.boxShadow="0 20px 40px rgba(0,0,0,0.3)";
+    }
+    card.onmouseout=()=>{
+        card.style.transform="scale(1)";
+        card.style.boxShadow="0 10px 20px rgba(0,0,0,0.2)";
+    }
+});
+
+
+/* ================================= */
+/* MEJORAR INVESTIGACIÓN DE MERCADO */
+/* ================================= */
+
+const investigacion = document.getElementById("investigacion");
+
+investigacion.style.background="#fff";
+investigacion.style.borderRadius="30px";
+investigacion.style.padding="80px 40px";
+investigacion.style.boxShadow="0 20px 40px rgba(0,0,0,0.1)";
+
+const datosInvestigacion = `
+<h3 style="margin-bottom:20px;color:#d00000;">Resultados Detallados del Estudio</h3>
+<p><b>Encuestas realizadas:</b> 50 estudiantes</p>
+<p><b>Aceptación del producto:</b> 90%</p>
+<p><b>Frecuencia de compra semanal:</b> 3 veces por semana</p>
+<p><b>Precio ideal identificado:</b> $2.00</p>
+<p><b>Competencia directa:</b> Baja dentro del entorno escolar</p>
+<p><b>Oportunidad de mercado:</b> Alta demanda en horarios de recreo</p>
+<p style="margin-top:20px;">
+El análisis demuestra que existe una oportunidad sólida para establecer el negocio, 
+ya que el público objetivo mostró alta intención de compra y percepción positiva 
+sobre calidad, precio y presentación del producto.
+</p>
+`;
+
+investigacion.innerHTML += datosInvestigacion;
+
+
+/* ================================= */
+/* SECCIÓN INTEGRANTES PROFESIONAL */
+/* ================================= */
+
+const equipoSection = document.createElement("section");
+equipoSection.id="equipo";
+equipoSection.innerHTML=`
+<h2 style="text-align:center;color:#d00000;margin-bottom:50px;">
+Nuestro Equipo Emprendedor
+</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;">
+
+<div class="miembro">Alan Aucancela</div>
+<div class="miembro">Rafaela Aguas</div>
+<div class="miembro">Abigail Yepez</div>
+<div class="miembro">Josué Flores</div>
+<div class="miembro">Alexis Gallo</div>
+<div class="miembro">Deivid Llano</div>
+
+</div>
+`;
+
+document.body.insertBefore(equipoSection, document.getElementById("contacto"));
+
+/* Estilo dinámico para integrantes */
+
+document.querySelectorAll(".miembro").forEach(miembro=>{
+    miembro.style.background="linear-gradient(135deg,#d00000,#ffba08)";
+    miembro.style.color="white";
+    miembro.style.padding="40px";
+    miembro.style.borderRadius="25px";
+    miembro.style.textAlign="center";
+    miembro.style.fontSize="18px";
+    miembro.style.fontWeight="600";
+    miembro.style.transition="all 0.5s ease";
+    miembro.style.cursor="pointer";
+    miembro.style.boxShadow="0 15px 30px rgba(0,0,0,0.2)";
+
+    miembro.onmouseover=()=>{
+        miembro.style.transform="translateY(-10px) scale(1.05)";
+        miembro.style.boxShadow="0 25px 50px rgba(0,0,0,0.3)";
+    }
+
+    miembro.onmouseout=()=>{
+        miembro.style.transform="translateY(0) scale(1)";
+        miembro.style.boxShadow="0 15px 30px rgba(0,0,0,0.2)";
+    }
+});
+
+
+/* ================================= */
+/* EFECTO APARICIÓN SUAVE EQUIPO */
+/* ================================= */
+
+const equipoObserver = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.style.opacity="1";
+            entry.target.style.transform="translateY(0)";
+        }
+    });
+},{threshold:0.2});
+
+equipoSection.style.opacity="0";
+equipoSection.style.transform="translateY(50px)";
+equipoSection.style.transition="all 1s ease";
+equipoObserver.observe(equipoSection);
+</script>
+
+</body>
+</html>
